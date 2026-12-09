@@ -57,7 +57,7 @@ h3 {
 
 p {
     font-family: Archivo, sans-serif;
-    font-size: 20px;
+    font-size: 25px;
     color: var(--text-color-2);
 }
 
@@ -165,7 +165,7 @@ section {
     gap: 20px;
 
     img {
-        border-radius: 30px;
+        border-radius: 10px;
         height: 648px;
     }
     div {

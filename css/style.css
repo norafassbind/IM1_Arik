@@ -499,3 +499,59 @@ section {
         p, ul a { font-size: 1rem; }
     }
 }
+
+
+/* ==========================================================
+   Seite «Über mich»
+   ========================================================== */
+
+/* Aktive Seite in der Navigation unterstreichen */
+.nav-links a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+.ueber-mich {
+    .hero { margin-block: 190px; }
+
+    /* Fläche läuft bis ganz nach unten durch */
+    main, footer { display: flow-root; }
+    main > section { margin-top: 0; }
+    footer { background-color: var(--color-background-2); }
+    .footer-content { background-color: var(--color-background-1); }
+}
+
+.portrait {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 20px;
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 666 / 648;
+        object-fit: cover;
+        object-position: center 28%;   /* Bildausschnitt: kleiner = weiter oben */
+        border-radius: var(--radius);
+    }
+}
+
+@media (max-width: 1400px) {
+    .ueber-mich .hero { margin-block: 140px; }
+}
+
+@media (max-width: 1024px) {
+    .ueber-mich .hero { margin-block: 100px; }
+}
+
+@media (max-width: 700px) {
+    .ueber-mich .hero { margin-block: 70px 80px; }
+
+    .portrait {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}

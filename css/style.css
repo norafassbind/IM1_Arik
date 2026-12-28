@@ -12,7 +12,7 @@
 
 /* Variablen */
 :root {
-    --color-primary: #d15c5c;
+    --color-primary: #ca5050;
     --color-background-1: #15330D;
     --color-background-2: #3A5733;
     --text-color-1: #6B8564;
@@ -25,7 +25,7 @@
 }
 
 [data-theme="light"] {
-    --color-primary: #d15c5c;
+    --color-primary: #ca5050;
     --color-background-1: #9BAC97;
     --color-background-2: #6B8564;
     --text-color-1: #3A5733;
@@ -83,9 +83,15 @@ html, body { overflow-x: clip; }
     align-items: center;
     gap: 112px;
 
-    > img {
+    /* Logo-Link */
+    > a {
         height: 40px;
         margin-right: auto;   /* schiebt alles andere nach rechts */
+
+        img {
+            display: block;
+            height: 100%;
+        }
     }
 
     a {
@@ -117,6 +123,12 @@ html, body { overflow-x: clip; }
         width: 40px;
         height: 40px;
     }
+}
+
+/* Dark Mode: voller Mond, Light Mode: Outline */
+[data-theme="dark"] .mond-outline,
+[data-theme="light"] .mond-voll {
+    display: none;
 }
 
 /* Burger-Icon, erst auf Mobile sichtbar */
@@ -205,6 +217,10 @@ main {
     background-size: max(100%, 1512px) auto;
 }
 
+[data-theme="light"] main {
+    background-image: url("../bilder/background image_light.svg");
+}
+
 section {
     margin: var(--abstand) var(--rand);
 }
@@ -252,6 +268,11 @@ section {
     width: fit-content;
     font-family: Archivo, sans-serif;
     font-size: 1.5rem;
+}
+
+/* Light Mode: dunklere Schrift */
+[data-theme="light"] .button {
+    color: var(--text-color-2);
 }
 
 .bildgalerie {
@@ -343,7 +364,7 @@ section {
         gap: 40px;
 
         a { font-size: 1.5rem; }
-        > img { height: 32px; }
+        > a { height: 32px; }
     }
 
     #toggle-theme img { width: 32px; height: 32px; }
@@ -377,7 +398,7 @@ section {
         padding: 17px 10px 17px 20px;
         gap: 0;
 
-        > img { height: 24px; }
+        a { height: 24px; }
     }
 
     #toggle-theme {

@@ -65,15 +65,19 @@ body {
     background-color: var(--color-background-1);
 }
 
+html, body { overflow-x: clip; }
+
 .hauptnav {
+    position: relative;
+    z-index: 20;
     background-color: var(--color-background-2);
     margin: 40px 80px;
     padding: 40px 80px;
     border-radius: 30px;
     display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
 
     a {
         font-family: SpecialGothicExpandedOne, sans-serif;
@@ -88,10 +92,10 @@ body {
     ul {
         list-style-type: none;
         display: flex;
-            width: 606px;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
+        width: 606px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
 
         img {
             width: 40px;
@@ -101,9 +105,73 @@ body {
 }
 
 #toggle-theme {
+    -webkit-appearance: none;
     appearance: none;
+    background: none;
     border: none;
-    background-color: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+}
+
+.hero {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.brille-3d {
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    transform: translate(-50%, -40%);
+
+    --breite-3d: 180%;     /* Breite der 3D-Brille (iframe) */
+    --breite-bild: 85%;    /* Breite des Vorschaubilds (PNG) */
+}
+
+.brille-3d iframe,
+.brille-3d img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: none;
+    background: transparent;
+}
+
+.brille-3d iframe {
+    width: var(--breite-3d);
+    height: 180%;
+    color-scheme: normal;
+    pointer-events: auto;
+}
+
+.brille-3d img {
+    width: var(--breite-bild);
+    height: auto;                        /* Seitenverhältnis des PNG bleibt erhalten */
+    max-width: none;
+    transition: opacity .4s ease;
+    pointer-events: none;
+}
+.brille-3d.is-loaded img { opacity: 0; }
+
+/* Die Sektion direkt danach (bei dir die runde "Über ARIK"-Fläche): */
+.hero + section {
+    position: relative;
+    z-index: 1;
 }
 
 main {
@@ -161,20 +229,19 @@ section {
 
 .bildgalerie {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template: 314px 314px / 1fr 1fr;
     gap: 20px;
 
     img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
         border-radius: 30px;
-        height: 648px;
     }
-    div {
-        display: flex;
-            flex-direction: column;
-            gap: 20px;
-        img {
-            height: 314px;
-        }
+
+    img:first-child {
+        grid-row: span 2;
     }
 }
 

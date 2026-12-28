@@ -556,6 +556,73 @@ section {
     }
 }
 
+/* ==========================================================
+   Seite «Kontakt»
+   ========================================================== */
+
+/* Ohne runde Fläche */
+.kontakt main {
+    padding-top: 0;
+    background-image: none;
+}
+
+.kontaktformular {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin: 0 var(--rand) var(--abstand);
+
+    input, textarea {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 13px 30px;
+        border: none;
+        border-radius: var(--radius);
+        background-color: var(--color-background-2);
+        font-family: Archivo, sans-serif;
+        font-size: 1.5rem;
+        color: var(--text-color-2);
+    }
+
+    textarea {
+        grid-column: 1 / -1;   /* über die ganze Breite */
+        height: 250px;
+        resize: none;
+    }
+
+    ::placeholder {
+        color: var(--text-color-2);
+        opacity: 0.7;
+    }
+
+    input:focus, textarea:focus {
+        outline: 2px solid var(--color-primary);
+    }
+
+    .button {
+        padding: 13px 30px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+}
+
+@media (min-width: 1800px) {
+    .kontaktformular input, .kontaktformular textarea { font-size: 1.75rem; }
+}
+
+@media (max-width: 1400px) {
+    .kontaktformular input, .kontaktformular textarea { font-size: 1.25rem; }
+}
+
+@media (max-width: 1024px) {
+    .kontaktformular input, .kontaktformular textarea { font-size: 1.125rem; }
+}
+
+@media (max-width: 700px) {
+    .kontakt main { padding-top: 45px; }
+
+    .kontaktformular { grid-template-columns: 1fr; }
+}
 
 /* ==========================================================
    Seite «Impressum»

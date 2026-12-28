@@ -12,7 +12,7 @@
 
 /* Variablen */
 :root {
-    --color-primary: #DF7474;
+    --color-primary: #d15c5c;
     --color-background-1: #15330D;
     --color-background-2: #3A5733;
     --text-color-1: #6B8564;
@@ -20,7 +20,7 @@
 }
 
 [data-theme="light"] {
-    --color-primary: #DF7474;
+    --color-primary: #d15c5c;
     --color-background-1: #9BAC97;
     --color-background-2: #6B8564;
     --text-color-1: #3A5733;
@@ -165,7 +165,7 @@ section {
     gap: 20px;
 
     img {
-        border-radius: 10px;
+        border-radius: 30px;
         height: 648px;
     }
     div {

@@ -92,11 +92,11 @@ section { margin: var(--abstand) var(--rand); }
 
 main {
     padding-top: 320px;
-    background: url("../bilder/background image_dark.svg") no-repeat center top / max(100%, 1512px) auto;
+    background: url("../bilder/background-image_dark.svg") no-repeat center top / max(100%, 1512px) auto;
 }
 
 [data-theme="light"] main {
-    background-image: url("../bilder/background image_light.svg");
+    background-image: url("../bilder/background-image_light.svg");
 }
 
 .button {
@@ -545,9 +545,6 @@ main {
         .menu-toggle span:nth-child(2) { opacity: 0; }
         .menu-toggle span:nth-child(3) { transform: rotate(-45deg); }
     }
-
-    /* sonst bleibt man beim Scrollen an der 3D-Brille hängen */
-    .brille-3d iframe { pointer-events: none; }
 
     .section-content {
         gap: 20px;

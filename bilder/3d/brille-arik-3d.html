@@ -1,15 +1,21 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Brille ARIK 3D</title>
-<style>
-/* Transparent stage: only the frame is drawn */
-:root{--bg:transparent;--muted:#7a736a}
-html,body{height:100%;background:transparent!important}
-body{overflow:hidden}
-#stage{position:relative;height:100%}
-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;background:transparent}
-canvas:active{cursor:grabbing}
-#err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:16px;font-family:system-ui,sans-serif}
-</style>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brille ARIK 3D</title>
+  <style>
+    :root { color-scheme: light; }
+    html, body { height: 100%; margin: 0; background: transparent; }
+    body { overflow: hidden; }
+    [hidden] { display: none !important; }
+    #stage { position: relative; height: 100%; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    #err { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; font-family: sans-serif; text-align: center; color: #7a736a; }
+  </style>
+</head>
+<body>
 
 <div id="stage">
   <div id="err" hidden>3D-Darstellung konnte nicht geladen werden.</div>

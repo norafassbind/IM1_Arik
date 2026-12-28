@@ -8,8 +8,8 @@
       }
 
       .st1 {
-        fill: #ca5050;
-        stroke: #ca5050;
+        fill: #b64242;
+        stroke: #b64242;
         stroke-linecap: round;
         stroke-linejoin: round;
         stroke-width: 3.1px;

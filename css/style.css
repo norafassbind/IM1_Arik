@@ -104,6 +104,8 @@ main {
     border-radius: var(--radius);
     background-color: var(--color-primary);
     color: #15330D;
+    transition: opacity .2s ease;
+
 }
 
 
@@ -199,7 +201,6 @@ main {
 }
 
 .nav-links a:hover { text-decoration: underline 3px var(--color-primary); text-underline-offset: 6px; }
-.button { transition: opacity .2s ease; }
 .button:hover { opacity: .8; }
 
 

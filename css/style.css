@@ -601,7 +601,6 @@ section {
 
     .button {
         padding: 13px 30px;
-        font-weight: 600;
         cursor: pointer;
     }
 }

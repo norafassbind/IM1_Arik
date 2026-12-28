@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Kontakt – Arik</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="kontakt" data-theme="dark">
+
+<header>
+    <nav class="hauptnav">
+        <a href="index.html"><img src="bilder/ARIK_logo.svg" alt="ARIK Startseite"></a>
+        <ul class="nav-links" id="nav-links">
+            <li>
+                <a href="ueber-mich.html">Über mich</a>
+            </li>
+            <li>
+                <a href="kontakt.html" aria-current="page">Kontakt</a>
+            </li>
+        </ul>
+        <button id="toggle-theme" type="button" aria-label="Hell/Dunkel wechseln">
+            <img class="mond-voll" src="bilder/iconoir_half-moon.svg" alt="">
+            <img class="mond-outline" src="bilder/iconoir_half-moon-stoke.svg" alt="">
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    <section class="hero">
+        <h1>Kontakt</h1>
+    </section>
+</header>
+
+<main>
+
+    <form class="kontaktformular">
+        <input type="text" name="vorname" placeholder="Vorname" aria-label="Vorname" autocomplete="given-name">
+        <input type="text" name="nachname" placeholder="Nachname" aria-label="Nachname" autocomplete="family-name">
+        <input type="email" name="email" placeholder="E-Mail" aria-label="E-Mail" autocomplete="email">
+        <textarea name="nachricht" placeholder="Nachricht" aria-label="Nachricht"></textarea>
+        <button class="button" type="button">Senden</button>
+    </form>
+
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>© Nora Fassbind 2026</p>
+        <ul>
+            <li>
+                <a href="impressum.html">Impressum</a>
+            </li>
+        </ul>
+    </div>
+</footer>
+
+<script src="js/theme-toggel.js"></script>
+<script src="js/menu.js"></script>
+
+</body>
+</html>

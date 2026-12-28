@@ -167,8 +167,10 @@ main {
     }
 }
 
-/* Dark Mode: voller Mond, Light Mode: Outline */
+/* Dark Mode: rotes Logo, voller Mond. Light Mode: dunkles Logo, Mond-Outline */
+[data-theme="dark"] .logo-light,
 [data-theme="dark"] .mond-outline,
+[data-theme="light"] .logo-dark,
 [data-theme="light"] .mond-voll {
     display: none;
 }
@@ -189,6 +191,11 @@ main {
 
     span:nth-child(1) { transform: translateY(-7px); }
     span:nth-child(3) { transform: translateY(7px); }
+}
+
+
+[data-theme="light"] .hauptnav:not(.menu-offen) .menu-toggle span {
+    background-color: var(--text-color-2);
 }
 
 .nav-links a:hover { text-decoration: underline 3px var(--color-primary); text-underline-offset: 6px; }

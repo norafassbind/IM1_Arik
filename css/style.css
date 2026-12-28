@@ -513,10 +513,10 @@ section {
     text-underline-offset: 6px;
 }
 
-.ueber-mich {
-    .hero { margin-block: 190px; }
+.hero { margin-block: 190px; }
 
-    /* Fläche läuft bis ganz nach unten durch */
+.ueber-mich {
+
     main, footer { display: flow-root; }
     main > section { margin-top: 0; }
     footer { background-color: var(--color-background-2); }
@@ -534,24 +534,84 @@ section {
         width: 100%;
         aspect-ratio: 666 / 648;
         object-fit: cover;
-        object-position: center 28%;   /* Bildausschnitt: kleiner = weiter oben */
+        object-position: center 28%;
         border-radius: var(--radius);
     }
 }
 
 @media (max-width: 1400px) {
-    .ueber-mich .hero { margin-block: 140px; }
+    .hero { margin-block: 140px; }
 }
 
 @media (max-width: 1024px) {
-    .ueber-mich .hero { margin-block: 100px; }
+    .hero { margin-block: 100px; }
 }
 
 @media (max-width: 700px) {
-    .ueber-mich .hero { margin-block: 70px 80px; }
+    .hero { margin-block: 70px 80px; }
 
     .portrait {
         grid-template-columns: 1fr;
         gap: 40px;
     }
+}
+
+
+/* ==========================================================
+   Seite «Impressum»
+   ========================================================== */
+
+/* Ohne runde Fläche */
+.impressum main {
+    padding-top: 0;
+    background-image: none;
+}
+
+.impressum-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px 20px;
+    margin: 0 var(--rand) var(--abstand);
+
+    section { margin: 0; }
+
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    address {
+        font-family: Archivo, sans-serif;
+        font-size: 1.5rem;
+        font-style: normal;
+        color: var(--text-color-2);
+    }
+
+    a { color: inherit; }
+    a:hover { text-decoration: underline; }
+}
+
+@media (min-width: 1800px) {
+    .impressum-text address { font-size: 1.75rem; }
+}
+
+@media (max-width: 1400px) {
+    .impressum-text h2 { font-size: 1.75rem; }
+    .impressum-text address { font-size: 1.25rem; }
+}
+
+@media (max-width: 1024px) {
+    .impressum-text h2 { font-size: 1.5rem; }
+    .impressum-text address { font-size: 1.125rem; }
+}
+
+@media (max-width: 700px) {
+    .impressum main { padding-top: 45px; }
+
+    .impressum-text {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .impressum-text h2 { font-size: 1.375rem; }
 }

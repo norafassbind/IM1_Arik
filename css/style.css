@@ -230,9 +230,10 @@ section {
 }
 
 .section-style {
-    display: flex;
-    align-items: flex-start;
-    gap: 155px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 20px;
 }
 
 .section-content {
@@ -349,7 +350,6 @@ section {
     p, .button, .footer-content ul a { font-size: 1.25rem; }
 
     .hauptnav { padding: 30px 50px; gap: 70px; }
-    .section-style { gap: 80px; }
     main { padding-top: 220px; }
 }
 
@@ -377,7 +377,7 @@ section {
     main { padding-top: 100px; }
 
     /* Titel über dem Text statt daneben */
-    .section-style { flex-direction: column; gap: 40px; }
+    .section-style { grid-template-columns: 1fr; gap: 40px; }
     .section-content { flex: none; max-width: 665px; }
 
     .cards article { padding: 35px 15px; }

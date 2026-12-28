@@ -17,6 +17,11 @@
     --color-background-2: #3A5733;
     --text-color-1: #6B8564;
     --text-color-2: #9BAC97;
+
+    /* Abstände: werden unten pro Bildschirmgrösse angepasst */
+    --rand: max(80px, (100% - 1600px) / 2);   /* links/rechts, Inhalt max. 1600px breit */
+    --abstand: 120px;                         /* zwischen den Sections */
+    --radius: 30px;
 }
 
 [data-theme="light"] {
@@ -36,28 +41,28 @@
 /* Fonts */
 h1 {
     font-family: SpecialGothicExpandedOne, sans-serif;
-    font-size: 165px;
+    font-size: min(10.6vw, 12.5rem);   /* wächst mit dem Bildschirm mit, 160px bei 1512px */
     color: var(--color-primary);
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 5px;
+    letter-spacing: 0.03em;
 }
 
 h2 {
     font-family: SpecialGothicExpandedOne, sans-serif;
-    font-size: 90px;
+    font-size: 5rem;
     color: var(--text-color-2);
 }
 
 h3 {
     font-family: SpecialGothicExpandedOne, sans-serif;
-    font-size: 35px;
+    font-size: 2rem;
     color: var(--text-color-2);
 }
 
 p {
     font-family: Archivo, sans-serif;
-    font-size: 25px;
+    font-size: 1.5rem;
     color: var(--text-color-2);
 }
 
@@ -71,47 +76,65 @@ html, body { overflow-x: clip; }
     position: relative;
     z-index: 20;
     background-color: var(--color-background-2);
-    margin: 40px 80px;
+    margin: 40px var(--rand);
     padding: 40px 80px;
-    border-radius: 30px;
+    border-radius: var(--radius);
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
     align-items: center;
+    gap: 112px;
+
+    > img {
+        height: 40px;
+        margin-right: auto;   /* schiebt alles andere nach rechts */
+    }
 
     a {
         font-family: SpecialGothicExpandedOne, sans-serif;
-        font-size: 35px;
+        font-size: 2rem;
         color: var(--text-color-2);
+        white-space: nowrap;
     }
 
-    img {
-        height: 40px;
-    }
-
-    ul {
-        list-style-type: none;
-        display: flex;
-        width: 606px;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-
-        img {
-            width: 40px;
-            height: 40px;
-        }
+    button {
+        appearance: none;
+        background: none;
+        border: none;
+        cursor: pointer;
     }
 }
 
-#toggle-theme {
-    -webkit-appearance: none;
-    appearance: none;
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
+.nav-links {
+    list-style-type: none;
     display: flex;
+    align-items: center;
+    gap: inherit;
+}
+
+#toggle-theme {
+    display: flex;
+
+    img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Burger-Icon, erst auf Mobile sichtbar */
+.menu-toggle {
+    display: none;
+
+    span {
+        position: absolute;
+        left: 10px;
+        width: 24px;
+        height: 2px;
+        border-radius: 2px;
+        background-color: var(--color-primary);
+        transition: transform .25s ease, opacity .25s ease;
+    }
+
+    span:nth-child(1) { transform: translateY(-7px); }
+    span:nth-child(3) { transform: translateY(7px); }
 }
 
 .hero {
@@ -178,40 +201,44 @@ main {
     padding: 320px 0 0 0;
     background-image: url("../bilder/background image_dark.svg");
     background-repeat: no-repeat;
+    background-position: center top;
+    background-size: max(100%, 1512px) auto;
 }
 
 section {
-    margin: 120px 80px;
+    margin: var(--abstand) var(--rand);
 }
 
 .section-style {
     display: flex;
-        align-items: flex-start;
-        gap: 155px;
+    align-items: flex-start;
+    gap: 155px;
 }
 
 .section-content {
     display: flex;
-        width: 665px;
-        flex-direction: column;
-        gap: 40px;
+    flex: 0 1 665px;
+    flex-direction: column;
+    gap: 25px;
+
+    a {
+        margin-top: 15px;
+    }
 }
 
 .cards {
     display: grid;
-    align-items: center;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 20px;
-    height: 223px;
 
     article {
         background-color: var(--color-background-1);
         padding: 50px 15px;
-        border-radius: 30px;
+        border-radius: var(--radius);
         text-align: center;
         display: flex;
-            gap: 20px;
-            flex-direction: column;
+        gap: 20px;
+        flex-direction: column;
     }
 }
 
@@ -220,24 +247,26 @@ section {
     color: var(--color-background-1);
     text-align: center;
     border: none;
-    border-radius: 30px;
+    border-radius: var(--radius);
     padding: 15px 20px;
     width: fit-content;
     font-family: Archivo, sans-serif;
-    font-size: 20px;
+    font-size: 1.5rem;
 }
 
 .bildgalerie {
     display: grid;
-    grid-template: 314px 314px / 1fr 1fr;
+    grid-template: 1fr 1fr / 1fr 1fr;
     gap: 20px;
+    aspect-ratio: 1352 / 648;   /* Höhe passt sich der Breite an */
 
     img {
         display: block;
         width: 100%;
         height: 100%;
+        min-height: 0;
         object-fit: cover;
-        border-radius: 30px;
+        border-radius: var(--radius);
     }
 
     img:first-child {
@@ -247,9 +276,9 @@ section {
 
 .footer-content {
     background-color: var(--color-background-2);
-    margin: 40px 80px;
+    margin: 40px var(--rand);
     padding: 40px 80px;
-    border-radius: 30px;
+    border-radius: var(--radius);
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -261,8 +290,191 @@ section {
 
         a {
             font-family: Archivo, sans-serif;
-            font-size: 20px;
+            font-size: 1.5rem;
             color: var(--text-color-2);
         }
+    }
+}
+
+
+/* ==========================================================
+   Responsive
+   Alles oberhalb gilt für Laptops ab 1401px.
+   ========================================================== */
+
+/* Grosser Bildschirm */
+@media (min-width: 1800px) {
+    h2 { font-size: 6rem; }
+    h3 { font-size: 2.25rem; }
+    p, .button, .footer-content ul a { font-size: 1.75rem; }
+
+    .section-content { flex-basis: 800px; }
+}
+
+/* Kleiner Laptop */
+@media (max-width: 1400px) {
+    :root {
+        --rand: 60px;
+        --abstand: 100px;
+    }
+
+    h2 { font-size: 4rem; }
+    h3 { font-size: 1.75rem; }
+    p, .button, .footer-content ul a { font-size: 1.25rem; }
+
+    .hauptnav { padding: 30px 50px; gap: 70px; }
+    .section-style { gap: 80px; }
+    main { padding-top: 220px; }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    :root {
+        --rand: 40px;
+        --abstand: 80px;
+    }
+
+    h2 { font-size: 3.25rem; }
+    h3 { font-size: 1.5rem; }
+    p, .button, .footer-content ul a { font-size: 1.125rem; }
+
+    .hauptnav {
+        padding: 25px 40px;
+        gap: 40px;
+
+        a { font-size: 1.5rem; }
+        > img { height: 32px; }
+    }
+
+    #toggle-theme img { width: 32px; height: 32px; }
+
+    main { padding-top: 100px; }
+
+    /* Titel über dem Text statt daneben */
+    .section-style { flex-direction: column; gap: 40px; }
+    .section-content { flex: none; max-width: 665px; }
+
+    .cards article { padding: 35px 15px; }
+
+    .footer-content {
+        padding: 30px 40px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    :root {
+        --rand: 20px;
+        --abstand: 72px;
+        --radius: 22px;
+    }
+
+    h2 { font-size: 2.125rem; }
+
+    /* Navigation: Logo, Mond, Burger */
+    .hauptnav {
+        margin-block: 20px;
+        padding: 17px 10px 17px 20px;
+        gap: 0;
+
+        > img { height: 24px; }
+    }
+
+    #toggle-theme {
+        padding: 10px;
+
+        img { width: 24px; height: 24px; }
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        position: relative;
+        z-index: 2;   /* bleibt als X über dem Overlay */
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Menü-Overlay: legt sich über die Navigation */
+    .nav-links {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        gap: 20px;
+        padding-left: 20px;
+        border-radius: var(--radius);
+        background-color: var(--text-color-1);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .25s ease, visibility .25s;
+
+        a {
+            font-size: min(7.6vw - 6px, 1.5rem);
+            color: var(--color-background-1);
+        }
+    }
+
+    .hauptnav.menu-offen {
+        .nav-links { opacity: 1; visibility: visible; }
+        #toggle-theme { visibility: hidden; }
+
+        .menu-toggle span:nth-child(1) { transform: rotate(45deg); }
+        .menu-toggle span:nth-child(2) { opacity: 0; }
+        .menu-toggle span:nth-child(3) { transform: rotate(-45deg); }
+    }
+
+    .hero { margin-block: 70px 80px; }
+
+    /* sonst bleibt man beim Scrollen an der 3D-Brille hängen */
+    .brille-3d iframe { pointer-events: none; }
+
+    main {
+        padding-top: 45px;
+        background-size: auto 1120px;
+
+        > section:first-child { margin-top: 0; }
+    }
+
+    .section-content {
+        gap: 20px;
+
+        a { margin-top: 20px; }
+    }
+
+    /* Karten: seitlich wischen */
+    .cards {
+        margin-inline: 0;
+        padding-inline: var(--rand);
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 86%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--rand);
+        scrollbar-width: none;
+
+        article {
+            padding: 20px 18px;
+            gap: 16px;
+            scroll-snap-align: start;
+        }
+    }
+
+    /* Bilder untereinander */
+    .bildgalerie {
+        grid-template: none;
+        aspect-ratio: auto;
+
+        img { height: auto; aspect-ratio: 353 / 219; }
+        img:first-child { grid-row: auto; }
+    }
+
+    .footer-content {
+        margin-block: 20px;
+        padding: 25px 20px;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+
+        p, ul a { font-size: 1rem; }
     }
 }

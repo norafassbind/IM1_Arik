@@ -392,8 +392,6 @@ header { display: contents; }
         margin-bottom: 20px;
         font-size: 2rem;
     }
-
-    a:hover { text-decoration: underline; }
 }
 
 
@@ -409,6 +407,12 @@ header { display: contents; }
     padding: 40px 80px;
     border-radius: var(--radius);
     background-color: var(--color-background-2);
+}
+
+.footer-content a:hover,
+.impressum-text a:hover {
+    text-decoration: underline 2px var(--color-primary);
+    text-underline-offset: 4px;
 }
 
 
